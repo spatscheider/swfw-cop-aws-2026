@@ -1,5 +1,6 @@
 resource "aws_iam_role" "ssm" {
-  name = "${var.name}-ssm"
+  name                 = "${var.name}-ssm"
+  permissions_boundary = var.iam_permissions_boundary
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
     Statement = [
@@ -27,7 +28,8 @@ resource "aws_iam_instance_profile" "ssm" {
 
 
 resource "aws_iam_role" "fw" {
-  name = "${var.name}-fw"
+  name                 = "${var.name}-fw"
+  permissions_boundary = var.iam_permissions_boundary
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
     Statement = [

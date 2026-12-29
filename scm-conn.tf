@@ -100,8 +100,8 @@ locals {
 
   # placeholders values
   conn_snippet_variables = {
-    "$fw_asn"        = { type  = "as-number", value = "64500" }
-    "$cwan_asn"      = { type  = "as-number", value = "65401" }
+    "$fw_asn"        = { type = "as-number", value = "64500" }
+    "$cwan_asn"      = { type = "as-number", value = "65401" }
     "$router_id"     = { type = "ip-netmask", value = "192.0.2.1" }
     "$tunnel_dc_ip"  = { type = "ip-netmask", value = "169.254.10.1/30" }
     "$dc_bgp_ip"     = { type = "ip-netmask", value = "169.254.10.2" }

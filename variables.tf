@@ -90,3 +90,15 @@ variable "ssh_key_file" {
   description = "path to public key for ssh, uploaded to aws"
   default     = "~/.ssh/id_rsa.pub"
 }
+
+variable "default_tags" {
+  description = "tags applied to all aws resources (e.g. company mandatory owner / cost center tags)"
+  type        = map(string)
+  default     = {}
+}
+
+variable "iam_permissions_boundary" {
+  description = "arn of the iam permissions boundary policy attached to created roles, null if not required"
+  type        = string
+  default     = null
+}

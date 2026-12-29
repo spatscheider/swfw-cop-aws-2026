@@ -216,6 +216,7 @@ resource "terraform_data" "web_key_encrypted" {
 
   provisioner "local-exec" {
     working_dir = path.module
+    interpreter = ["bash", "-c"] # on windows git bash must be on PATH (default would be cmd.exe, no chmod)
     command     = "openssl pkcs8 -topk8 -v2 aes-256-cbc -in certs/${each.key}.key -out certs/${each.key}.enc.key -passout env:PASS && chmod 600 certs/${each.key}.enc.key"
     environment = {
       PASS = random_string.web_key_passphrase.result

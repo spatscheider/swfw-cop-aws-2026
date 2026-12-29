@@ -1,24 +1,40 @@
 provider "aws" {
   region  = var.region1
   profile = var.aws_profile
+
+  default_tags {
+    tags = var.default_tags
+  }
 }
 
 provider "aws" {
   alias   = "region1"
   region  = var.region1
   profile = var.aws_profile
+
+  default_tags {
+    tags = var.default_tags
+  }
 }
 
 provider "aws" {
   alias   = "region2"
   region  = var.region2
   profile = var.aws_profile
+
+  default_tags {
+    tags = var.default_tags
+  }
 }
 
 provider "aws" {
   alias   = "region3"
   region  = var.region3
   profile = var.aws_profile
+
+  default_tags {
+    tags = var.default_tags
+  }
 }
 
 provider "scm" {
